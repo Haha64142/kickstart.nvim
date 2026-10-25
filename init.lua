@@ -198,6 +198,27 @@ vim.o.fileformats = 'unix,dos'
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
+-- Highlights the current word or selection without moving
+local function search(direction)
+  local pattern
+  if vim.fn.mode() == 'n' then
+    pattern = vim.fn.expand '<cword>'
+  else
+    vim.cmd 'normal! "vy'
+    pattern = vim.fn.getreg 'v'
+  end
+  vim.fn.setreg('/', '\\V' .. vim.fn.escape(pattern, '\\'))
+  vim.v.searchforward = direction == '/'
+  vim.opt.hlsearch = true
+end
+
+vim.keymap.set({ 'n', 'x' }, '*', function()
+  search '/'
+end, { desc = 'Search forward in place' })
+vim.keymap.set({ 'n', 'x' }, '#', function()
+  search '?'
+end, { desc = 'Search backward in place' })
+
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
