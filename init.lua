@@ -732,7 +732,7 @@ require('lazy').setup({
         -- ts_ls = {},
         --
 
-        neocmake = {},
+        asm_lsp = {},
         bashls = {},
         lua_ls = {
           -- cmd = { ... },
@@ -748,6 +748,8 @@ require('lazy').setup({
             },
           },
         },
+        neocmake = {},
+        taplo = {},
         ty = {},
       }
 
@@ -833,6 +835,9 @@ require('lazy').setup({
         python = { 'ruff_format' },
         c = { 'clang_format' },
         cpp = { 'clang_format' },
+        bash = { 'shfmt' },
+        sh = { 'shfmt' },
+        toml = { 'taplo' },
         -- Conform can also run multiple formatters sequentially
         -- python = { "isort", "black" },
         --
