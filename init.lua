@@ -109,7 +109,7 @@ vim.o.secure = true
 vim.o.number = true
 -- You can also add relative line numbers, to help with jumping.
 --  Experiment for yourself to see if you like it!
--- vim.o.relativenumber = true
+vim.o.relativenumber = true
 
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.o.mouse = 'a'
@@ -195,6 +195,11 @@ vim.o.shellxquote = ''
 
 vim.o.fileformats = 'unix,dos'
 
+vim.opt.foldmethod = 'expr'
+vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
@@ -222,6 +227,13 @@ end, { desc = 'Search backward in place' })
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+
+vim.keymap.set('n', '<CR>', function()
+  if vim.bo.buftype == '' then
+    return 'za'
+  end
+  return '<CR>'
+end, { expr = true, desc = 'Toggle fold in normal buffers' })
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
@@ -757,6 +769,7 @@ require('lazy').setup({
       ---@type table<string, vim.lsp.Config>
       local external_servers = {
         clangd = {}, --- clangd needs to be installed with msys to function properly
+        rust_analyzer = {},
       }
 
       -- Ensure the servers and tools above are installed
@@ -924,7 +937,7 @@ require('lazy').setup({
       },
 
       sources = {
-        default = { 'lsp', 'path', 'snippets', 'lazydev' },
+        default = { 'lsp', 'path', 'snippets', 'lazydev', 'omni' },
         providers = {
           lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
         },
