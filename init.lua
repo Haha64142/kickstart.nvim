@@ -98,6 +98,8 @@ vim.g.have_nerd_font = true
 -- NOTE: You can change these options as you wish!
 --  For more options, you can see `:help option-list`
 
+vim.o.undofile = true
+
 if vim.g.neovide then
   vim.o.guifont = 'MesloLGM_Nerd_Font_Mono:h11'
 end
@@ -763,6 +765,7 @@ require('lazy').setup({
         neocmake = {},
         taplo = {},
         ty = {},
+        ts_ls = {},
       }
 
       --- Servers that are installed without Mason for certain reasons
