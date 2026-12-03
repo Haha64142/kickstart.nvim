@@ -93,6 +93,12 @@ vim.g.maplocalleader = ' '
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
+vim.filetype.add {
+  extension = {
+    gml = 'gml',
+  },
+}
+
 -- [[ Setting options ]]
 -- See `:help vim.o`
 -- NOTE: You can change these options as you wish!
@@ -351,6 +357,7 @@ require('lazy').setup({
   },
 
   { 'MeanderingProgrammer/render-markdown.nvim', opts = {} },
+  { 'nessss/vim-gml' },
 
   -- NOTE: Plugins can also be configured to run Lua code when they are loaded.
   --
